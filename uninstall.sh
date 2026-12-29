@@ -1,5 +1,5 @@
 #!/bin/sh
-# Removes the `fireworks` command and the PATH line that install.sh added.
+# Removes the `fireworks` command and the PATH line that the old installer added.
 #   curl -fsSL https://raw.githubusercontent.com/pokjuk/fireworks/main/uninstall.sh | sh
 set -eu
 dir="$HOME/.fireworks"

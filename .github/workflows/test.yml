@@ -16,4 +16,3 @@ jobs:
         run: echo /usr/bin >> "$GITHUB_PATH"
       - run: perl -v
       - run: python3 test/check.py
-      - run: sh test/install.sh

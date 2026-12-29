@@ -1,7 +1,7 @@
 #!/usr/bin/env perl
 # New Year countdown and fireworks for macOS / Linux terminals.
 # Uses only modules that ship with Perl. Press any key (or Ctrl+C) to stop.
-#   fireworks [-Countdown 10] [-Seconds 60]
+#   perl fireworks.pl [-Countdown 10] [-Seconds 60]
 use strict;
 use warnings;
 no warnings 'qw';                               # the font uses # inside qw()
@@ -13,7 +13,7 @@ while (@ARGV) {
   my $a = shift @ARGV;
   if    ($a =~ /^--?s(econds)?$/i   && @ARGV && $ARGV[0] =~ /^\d+(\.\d+)?$/) { $seconds = shift @ARGV }
   elsif ($a =~ /^--?c(ountdown)?$/i && @ARGV && $ARGV[0] =~ /^\d+$/)         { $countdown = shift @ARGV }
-  else { print "usage: fireworks [-Countdown 10] [-Seconds 60]\n"; exit($a =~ /^--?h(elp)?$/i ? 0 : 1) }
+  else { print "usage: perl fireworks.pl [-Countdown 10] [-Seconds 60]\n"; exit($a =~ /^--?h(elp)?$/i ? 0 : 1) }
 }
 
 my $block = "\xe2\x96\x88";                       # full block, UTF-8
