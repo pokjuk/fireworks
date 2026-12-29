@@ -10,6 +10,8 @@ trap 'kill $server; rm -rf "$work"' EXIT
 export FIREWORKS_BASE="http://127.0.0.1:$port"
 i=0; until curl -fs "$FIREWORKS_BASE/LICENSE" >/dev/null; do i=$((i+1)); [ $i -lt 50 ]; sleep 0.1; done
 unset ZDOTDIR
+# Terminal on macOS opens login shells, which for bash read .bash_profile and not .bashrc
+flags=-ic; if [ "$(uname)" = Darwin ]; then flags=-lic; fi
 
 for sh in zsh bash; do
   export HOME="$work/$sh" SHELL="/bin/$sh"
@@ -24,7 +26,10 @@ for sh in zsh bash; do
   cmp fireworks.pl "$HOME/.fireworks/fireworks"
   found="$(PATH="$PATH" sh -c ". '$rc'; command -v fireworks")"
   [ "$found" = "$HOME/.fireworks/fireworks" ]
-  if command -v $sh >/dev/null; then [ "$($sh -ic 'command -v fireworks' 2>/dev/null)" = "$found" ]; fi
+  if command -v $sh >/dev/null; then
+    got="$($sh $flags 'command -v fireworks' 2>/dev/null || true)"
+    [ "$got" = "$found" ] || { echo "FAIL $sh $flags found: $got"; exit 1; }
+  fi
   "$found" --help | grep -q usage
   curl -fsSL "$FIREWORKS_BASE/uninstall.sh" | sh >/dev/null
   cmp "$rc" "$work/original"

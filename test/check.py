@@ -83,7 +83,7 @@ CASES = [
     dict(name='tiny 30x8', w=30, h=8, used=3, args=['-Countdown', '1', '-Seconds', '7']),
     dict(name='no cursor reply', w=80, h=30, used=4, args=['-Countdown', '1', '-Seconds', '7'], answer=False),
     dict(name='key stops countdown', w=80, h=24, used=5, args=[], key_at=2.5, expect_greeting=False),
-    dict(name='ctrl+c stops', w=80, h=24, used=5, args=['-Countdown', '0', '-Seconds', '20'], sig_at=6),
+    *[dict(name=f'ctrl+c stops at {t}s', w=80, h=24, used=5, args=['-Countdown', '0', '-Seconds', '20'], sig_at=t) for t in (5, 5.5, 6, 6.5)],
 ]
 def run_case(case): return run(**case)
 

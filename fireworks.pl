@@ -149,7 +149,9 @@ END {
 }
 
 $started = 1;
-system('stty -icanon -echo min 1 time 0 < /dev/tty');
+# -isig: Ctrl+C arrives as an ordinary key. As a signal it would make the terminal throw
+# away pending output, which can leave broken characters and sparks on screen.
+system('stty -icanon -echo -isig min 1 time 0 < /dev/tty');
 print "\e[?25l";
 ($W, $H) = term_size();
 stage(cursor_row());
