@@ -30,13 +30,14 @@ class Screen:
                 s.x += 1
     def rows(s): return [''.join(r).rstrip() for r in s.g]
 
-def run(name, w, h, used, args, answer=True, key_at=None, sig_at=None, expect_greeting=True):
+def run(name, w, h, used, args, answer=True, key_at=None, sig_at=None, expect_greeting=True, piped=False):
     old = [f'existing line {i}' for i in range(used)]
     scr = Screen(w, h, old)
     pid, fd = pty.fork()
     if pid == 0:
         time.sleep(0.3)                    # let the parent set the size
         os.environ['TERM'] = 'xterm-256color'
+        if piped: os.execvp('sh', ['sh', '-c', 'cat "$0" | perl - "$@"', SCRIPT] + args)
         os.execvp('perl', ['perl', SCRIPT] + args)
     fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack('HHHH', h, w, 0, 0))
     before = termios.tcgetattr(fd)
@@ -77,6 +78,7 @@ def run(name, w, h, used, args, answer=True, key_at=None, sig_at=None, expect_gr
     return name, took, frames, problems, rows
 
 CASES = [
+    dict(name='piped into perl, not installed', w=80, h=24, used=5, args=['-Countdown', '1', '-Seconds', '7'], piped=True),
     dict(name='mac default 80x24', w=80, h=24, used=5, args=['-Countdown', '2', '-Seconds', '7']),
     dict(name='full screen of text', w=80, h=24, used=23, args=['-Countdown', '1', '-Seconds', '7']),
     dict(name='large 200x55', w=200, h=55, used=12, args=['-Countdown', '1', '-Seconds', '7']),
